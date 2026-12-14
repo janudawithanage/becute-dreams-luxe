@@ -96,7 +96,7 @@ Full setup notes: [`docs/backend-setup.md`](./docs/backend-setup.md).
 | **Product detail**<br>![Product detail](./docs/screenshots/product.png)           | **Checkout**<br>![Checkout](./docs/screenshots/checkout.png)                   |
 | **Admin dashboard**<br>![Admin dashboard](./docs/screenshots/admin-dashboard.png) | **Admin products**<br>![Admin products](./docs/screenshots/admin-products.png) |
 
-_Screenshot files are not committed yet — see [`docs/screenshots/README.md`](./docs/screenshots/README.md) for what each one should show._
+_The admin dashboard shot is in the repo; the remaining ones are still to be added — see [`docs/screenshots/README.md`](./docs/screenshots/README.md) for what each should show._
 
 ---
 
