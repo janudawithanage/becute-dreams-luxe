@@ -1,8 +1,9 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "becute-dreams-luxe",
   "private": true,
   "sideEffects": false,
   "type": "module",
+  "packageManager": "npm@11.12.1",
   "engines": {
     "node": ">=20.x"
   },
