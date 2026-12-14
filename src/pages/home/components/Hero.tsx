@@ -8,6 +8,15 @@ import type { HeroSettings } from "@/features/settings/settings.types";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/** Only trust absolute http(s) or data URLs; ignore blanks and junk. */
+function resolveHeroImage(url: string | null | undefined): string {
+  if (!url) return hero;
+  const trimmed = url.trim();
+  if (!trimmed) return hero;
+  if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) return trimmed;
+  return hero;
+}
+
 export function Hero() {
   const [heroSettings, setHeroSettings] = useState<HeroSettings>({
     tagLabel: 'New drop',
@@ -17,10 +26,13 @@ export function Hero() {
     imageUrl: null,
   });
 
+  const [imageFailed, setImageFailed] = useState(false);
+
   useEffect(() => {
     const loadHeroSettings = async () => {
       const settings = await settingsService.getSettings();
       if (settings?.hero) {
+        setImageFailed(false);
         setHeroSettings(settings.hero);
       }
     };
@@ -122,13 +134,14 @@ export function Hero() {
           <div className="relative">
             <div className="overflow-hidden rounded-[2rem] shadow-luxe">
               <img
-                src={heroSettings.imageUrl || hero}
+                src={imageFailed ? hero : resolveHeroImage(heroSettings.imageUrl)}
                 alt="Premium curated stickers on a soft pink marble surface"
-                width={1600}
-                height={1200}
+                width={1920}
+                height={1080}
                 fetchPriority="high"
                 decoding="async"
-                className="aspect-[5/6] w-full object-cover"
+                onError={() => setImageFailed(true)}
+                className="aspect-[5/6] w-full bg-blush/20 object-cover"
               />
             </div>
             {/* Floating badge - Top Left */}

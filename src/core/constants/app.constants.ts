@@ -9,8 +9,10 @@ export const APP_DESCRIPTION =
 
 export const CONTACT = {
   email: "hello@becutedreams.com",
-  phone: "+1 (555) 123-4567",
-  whatsapp: "https://wa.me/", // Add your WhatsApp link
+  /** Human-readable phone / WhatsApp number. */
+  phone: "+94 76 389 5975",
+  /** wa.me requires the international number with no "+", spaces or dashes. */
+  whatsapp: "https://wa.me/94763895975",
 } as const;
 
 export const SOCIAL_MEDIA = {

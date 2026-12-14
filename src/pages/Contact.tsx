@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Instagram, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
+import { CONTACT, SOCIAL_MEDIA } from "@/core/constants/app.constants";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -7,22 +8,22 @@ const channels = [
   {
     Icon: MessageCircle,
     label: "WhatsApp",
-    value: "+00 000 000 000",
-    href: "https://wa.me/0",
+    value: CONTACT.phone,
+    href: CONTACT.whatsapp,
     description: "Quickest response, usually within an hour.",
   },
   {
     Icon: Mail,
     label: "Email",
-    value: "hello@becutedreams.com",
-    href: "mailto:hello@becutedreams.com",
+    value: CONTACT.email,
+    href: `mailto:${CONTACT.email}`,
     description: "For custom orders and collabs. We reply within 24 h.",
   },
   {
     Icon: Instagram,
     label: "Instagram",
     value: "@becute_dreams",
-    href: "https://www.instagram.com/becute_dreams?igsh=cHExODhycW5obXo3",
+    href: SOCIAL_MEDIA.instagram,
     description: "DMs welcome. Share where your stickers live now.",
   },
 ];
